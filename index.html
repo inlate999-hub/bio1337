@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>inlate | Bio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  /* ── Variables ── */
+  :root {
+    --bg: #090b0f;
+    --surface: rgba(255,255,255,0.04);
+    --surface-hover: rgba(255,255,255,0.07);
+    --border: rgba(255,255,255,0.08);
+    --border-accent: rgba(255,255,255,0.15);
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --green: #22c55e;
+    --green-dim: rgba(34,197,94,0.15);
+    --purple: #a855f7;
+    --purple-dim: rgba(168,85,247,0.15);
+    --blue: #38bdf8;
+    --blue-dim: rgba(56,189,248,0.15);
+    --amber: #f59e0b;
+    --font-mono: 'Share Tech Mono', 'Space Mono', monospace;
+    --font-ui: 'Rajdhani', sans-serif;
+    --glass-blur: blur(14px) saturate(160%);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  /* ── Reset ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  /* ── CRT / Scanline Background ── */
+  body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Scanline overlay */
+  body::before {
+    content: '';
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.04) 2px,
+      rgba(0,0,0,0.04) 4px
+    );
+    z-index: 9999;
+  }
+
+  /* Subtle radial glow */
+  body::after {
+    content: '';
+    pointer-events: none;
+    position: fixed;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(ellipse, rgba(34,197,94,0.04) 0%, transparent 70%);
+    z-index: 0;
+  }
+
+  /* ── Layout ── */
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px 40px;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+
+  .header-brand {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .header-brand span {
+    color: var(--green);
+  }
+
+  .lang-toggle {
+    display: flex;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+    backdrop-filter: var(--glass-blur);
+  }
+
+  .lang-btn {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    transition: all 0.2s;
+  }
+
+  .lang-btn.active {
+    background: rgba(34,197,94,0.15);
+    color: var(--green);
+  }
+
+  /* ── Profile Section ── */
+  .profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .avatar-wrap {
+    position: relative;
+    width: 88px;
+    height: 88px;
+  }
+
+  .avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    border: 2px solid var(--border-accent);
+    object-fit: cover;
+    background: linear-gradient(135deg, #1a1f2e 0%, #0f1419 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 0 0 4px rgba(34,197,94,0.08), 0 8px 32px rgba(0,0,0,0.6);
+  }
+
+  /* Anime placeholder SVG */
+  .avatar svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .online-dot {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 16px;
+    height: 16px;
+    background: var(--green);
+    border-radius: 50%;
+    border: 2.5px solid var(--bg);
+    box-shadow: 0 0 8px var(--green);
+    animation: pulse-dot 2.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 6px var(--green); }
+    50% { box-shadow: 0 0 14px var(--green), 0 0 22px rgba(34,197,94,0.4); }
+  }
+
+  .profile-name {
+    font-family: var(--font-ui);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #f1f5f9;
+    text-shadow: 0 0 40px rgba(34,197,94,0.2);
+    line-height: 1;
+  }
+
+  .badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid;
+    backdrop-filter: var(--glass-blur);
+    font-weight: 700;
+  }
+
+  .badge-dev {
+    background: var(--purple-dim);
+    border-color: rgba(168,85,247,0.35);
+    color: var(--purple);
+  }
+
+  .badge-reseller {
+    background: var(--green-dim);
+    border-color: rgba(34,197,94,0.35);
+    color: var(--green);
+  }
+
+  .badge-verified {
+    background: var(--blue-dim);
+    border-color: rgba(56,189,248,0.35);
+    color: var(--blue);
+  }
+
+  .badge-verified::after {
+    content: ' ✓';
+    opacity: 0.9;
+  }
+
+  /* ── Navigation Tabs ── */
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+    gap: 0;
+  }
+
+  .tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    padding: 12px 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-bottom: -1px;
+  }
+
+  .tab-btn:hover { color: var(--text); }
+
+  .tab-btn.active {
+    color: #f8fafc;
+    border-bottom-color: #f8fafc;
+  }
+
+  /* ── Tab Panels ── */
+  .tab-panel { display: none; animation: fadeSlide 0.3s ease; }
+  .tab-panel.active { display: block; }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Glass Card ── */
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    backdrop-filter: var(--glass-blur);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  }
+
+  /* ── Intro Card ── */
+  .intro-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .intro-left { flex: 1; }
+
+  .intro-name {
+    font-style: italic;
+    font-size: 18px;
+    color: #f1f5f9;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-family: var(--font-ui);
+  }
+
+  .terminal-line {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .terminal-line .prompt {
+    color: var(--green);
+    opacity: 0.7;
+  }
+
+  .status-online {
+    color: var(--green);
+    text-shadow: 0 0 8px rgba(34,197,94,0.5);
+    animation: blink-cursor 1.8s ease-in-out infinite;
+  }
+
+  @keyframes blink-cursor {
+    0%, 90%, 100% { opacity: 1; }
+    95% { opacity: 0.3; }
+  }
+
+  /* Chibi anime placeholder */
+  .chibi {
+    width: 64px;
+    height: 80px;
+    flex-shrink: 0;
+    opacity: 0.85;
+  }
+
+  /* ── Description Text ── */
+  .desc-text {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    font-family: var(--font-ui);
+    margin-bottom: 14px;
+  }
+
+  /* ── Terminal Card ── */
+  .terminal-card {
+    font-family: var(--font-mono);
+  }
+
+  .terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .terminal-dots {
+    display: flex;
+    gap: 5px;
+  }
+
+  .terminal-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+
+  .dot-red   { background: #ff5f57; }
+  .dot-yellow{ background: #febc2e; }
+  .dot-green { background: #28c840; }
+
+  .terminal-title {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .terminal-prompt-line {
+    font-size: 13px;
+    color: var(--green);
+    margin-bottom: 14px;
+    letter-spacing: 0.04em;
+  }
+
+  .terminal-prompt-line .dir { color: var(--blue); }
+  .terminal-prompt-line .dollar { color: var(--muted); }
+  .terminal-prompt-line .cmd { color: var(--amber); }
+
+  .task-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 20px;
+  }
+
+  .task-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 3px 0;
+  }
+
+  .task-icon { font-size: 14px; }
+  .task-icon.done  { color: var(--green); }
+  .task-icon.tilde { color: var(--amber); }
+  .task-icon.loop  { color: var(--purple); }
+  .task-label { color: var(--text); opacity: 0.75; }
+
+  /* ── Links Panel ── */
+  .link-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.22s ease;
+    cursor: pointer;
+    backdrop-filter: var(--glass-blur);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .link-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .link-item:hover {
+    border-color: var(--border-accent);
+    transform: translateX(3px);
+    background: var(--surface-hover);
+  }
+
+  .link-item:hover::before { opacity: 1; }
+
+  .link-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .link-icon-tg  { background: rgba(41,182,246,0.15); }
+  .link-icon-gh  { background: rgba(255,255,255,0.07); }
+  .link-icon-vk  { background: rgba(66,133,244,0.15); }
+  .link-icon-dc  { background: rgba(114,137,218,0.15); }
+
+  .link-info {}
+  .link-name { font-size: 15px; font-weight: 600; font-family: var(--font-ui); }
+  .link-sub  { font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
+
+  .link-arrow {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 16px;
+    transition: transform 0.2s;
+  }
+
+  .link-item:hover .link-arrow { transform: translateX(3px); color: var(--green); }
+
+  /* ── Projects Panel ── */
+  .project-card {
+    margin-bottom: 12px;
+  }
+
+  .project-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .project-name {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  .project-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.1em;
+  }
+
+  .tag-bot   { background: rgba(168,85,247,0.15); color: var(--purple); border: 1px solid rgba(168,85,247,0.25); }
+  .tag-api   { background: rgba(56,189,248,0.15);  color: var(--blue);   border: 1px solid rgba(56,189,248,0.25); }
+  .tag-shop  { background: rgba(34,197,94,0.15);   color: var(--green);  border: 1px solid rgba(34,197,94,0.25); }
+  .tag-tool  { background: rgba(245,158,11,0.15);  color: var(--amber);  border: 1px solid rgba(245,158,11,0.25); }
+
+  .project-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .project-meta {
+    display: flex;
+    gap: 14px;
+  }
+
+  .project-stat {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .stat-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  /* ── Footer Stack ── */
+  .stack-section {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stack-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.18em;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  .stack-items {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .stack-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    backdrop-filter: var(--glass-blur);
+    transition: all 0.2s;
+  }
+
+  .stack-item:hover {
+    border-color: var(--border-accent);
+    background: var(--surface-hover);
+  }
+
+  .stack-icon {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .stack-name {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text);
+    opacity: 0.8;
+  }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+  /* ── Responsive tweak for larger screens ── */
+  @media (min-width: 520px) {
+    .page { padding: 0 24px 60px; }
+    .profile-name { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ── HEADER ── -->
+  <header class="header">
+    <div class="header-brand"><span>@inlate</span> | Bio</div>
+    <div class="lang-toggle">
+      <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+      <button class="lang-btn active" onclick="setLang('ru')" id="btn-ru">RU</button>
+    </div>
+  </header>
+
+  <!-- ── PROFILE ── -->
+  <section class="profile">
+
+    <div class="avatar-wrap">
+      <div class="avatar">
+        <!-- Placeholder anime SVG avatar -->
+        <svg viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#1a2035"/>
+              <stop offset="100%" stop-color="#0a0d16"/>
+            </radialGradient>
+            <radialGradient id="skin" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#fde8c8"/>
+              <stop offset="100%" stop-color="#f5c9a0"/>
+            </radialGradient>
+          </defs>
+          <!-- BG -->
+          <circle cx="44" cy="44" r="44" fill="url(#bg)"/>
+          <!-- Body / hoodie -->
+          <ellipse cx="44" cy="78" rx="26" ry="18" fill="#1e2a3a"/>
+          <ellipse cx="44" cy="74" rx="20" ry="14" fill="#162232"/>
+          <!-- Hoodie accent lines -->
+          <path d="M34 68 Q44 78 54 68" stroke="#22c55e" stroke-width="1.2" fill="none" opacity="0.6"/>
+          <!-- Neck -->
+          <rect x="39" y="56" width="10" height="10" rx="3" fill="url(#skin)"/>
+          <!-- Head -->
+          <ellipse cx="44" cy="48" rx="18" ry="17" fill="url(#skin)"/>
+          <!-- Hair (dark, slightly spiky) -->
+          <path d="M26 44 Q27 28 44 26 Q61 28 62 44 Q58 30 44 29 Q30 30 26 44Z" fill="#1a1a2e"/>
+          <path d="M26 42 Q24 35 29 30" stroke="#1a1a2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M62 42 Q64 35 59 30" stroke="#1a1a2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- Bangs -->
+          <path d="M27 40 Q32 32 40 34" stroke="#1a1a2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M61 40 Q56 32 48 34" stroke="#1a1a2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- Eyes -->
+          <ellipse cx="37" cy="49" rx="5" ry="5.5" fill="#a855f7" opacity="0.9"/>
+          <ellipse cx="51" cy="49" rx="5" ry="5.5" fill="#a855f7" opacity="0.9"/>
+          <ellipse cx="37" cy="49" rx="3.2" ry="3.5" fill="#1a0a2e"/>
+          <ellipse cx="51" cy="49" rx="3.2" ry="3.5" fill="#1a0a2e"/>
+          <circle cx="38.2" cy="47.5" r="1.2" fill="white" opacity="0.9"/>
+          <circle cx="52.2" cy="47.5" r="1.2" fill="white" opacity="0.9"/>
+          <!-- Blush -->
+          <ellipse cx="32" cy="54" rx="4" ry="2.5" fill="#ff9eb5" opacity="0.3"/>
+          <ellipse cx="56" cy="54" rx="4" ry="2.5" fill="#ff9eb5" opacity="0.3"/>
+          <!-- Nose -->
+          <path d="M43 53 Q44 55 45 53" stroke="#e8b08a" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <!-- Mouth -->
+          <path d="M40 57 Q44 60 48 57" stroke="#c47a5a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <!-- Ears -->
+          <ellipse cx="26" cy="49" rx="3.5" ry="4" fill="url(#skin)"/>
+          <ellipse cx="62" cy="49" rx="3.5" ry="4" fill="url(#skin)"/>
+          <!-- Headphones hint -->
+          <path d="M26 43 Q44 36 62 43" stroke="#22c55e" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+          <rect x="22" y="43" width="8" height="9" rx="4" fill="#0f1419" stroke="#22c55e" stroke-width="1" opacity="0.8"/>
+          <rect x="58" y="43" width="8" height="9" rx="4" fill="#0f1419" stroke="#22c55e" stroke-width="1" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="online-dot"></div>
+    </div>
+
+    <h1 class="profile-name">inlate</h1>
+
+    <div class="badges">
+      <span class="badge badge-dev">DEV</span>
+      <span class="badge badge-reseller">RESELLER</span>
+      <span class="badge badge-verified">VERIFIED</span>
+    </div>
+
+  </section>
+
+  <!-- ── TABS ── -->
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="home" role="tab"
+            aria-selected="true" id="tab-home">ГЛАВНАЯ</button>
+    <button class="tab-btn" data-tab="links" role="tab"
+            aria-selected="false" id="tab-links">ССЫЛКИ</button>
+    <button class="tab-btn" data-tab="projects" role="tab"
+            aria-selected="false" id="tab-projects">ПРОЕКТЫ</button>
+  </nav>
+
+  <!-- ── PANEL: HOME ── -->
+  <div class="tab-panel active" id="panel-home" role="tabpanel">
+
+    <!-- Intro Card -->
+    <div class="glass">
+      <div class="intro-card">
+        <div class="intro-left">
+          <div class="intro-name" data-en="I am inlate." data-ru="Я — inlate.">Я — inlate.</div>
+          <div class="terminal-line">
+            <span class="prompt">&gt;</span>
+            <span data-en="Last seen:" data-ru="Last seen:">Last seen:</span>
+            <span class="status-online" data-en="Online" data-ru="Online">Online</span>
+          </div>
+        </div>
+        <!-- Chibi placeholder -->
+        <svg class="chibi" viewBox="0 0 64 80" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="cs" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#fde8c8"/>
+              <stop offset="100%" stop-color="#f5c9a0"/>
+            </radialGradient>
+          </defs>
+          <!-- Body -->
+          <ellipse cx="32" cy="65" rx="18" ry="13" fill="#1e2a3a"/>
+          <ellipse cx="32" cy="62" rx="13" ry="10" fill="#162232"/>
+          <!-- Code symbol on hoodie -->
+          <text x="32" y="64" text-anchor="middle" font-family="monospace" font-size="8" fill="#22c55e" opacity="0.8">&lt;/&gt;</text>
+          <!-- Neck -->
+          <rect x="28" y="42" width="8" height="8" rx="2" fill="url(#cs)"/>
+          <!-- Head (bigger for chibi) -->
+          <ellipse cx="32" cy="34" rx="16" ry="15" fill="url(#cs)"/>
+          <!-- Hair -->
+          <path d="M16 30 Q18 16 32 14 Q46 16 48 30 Q44 18 32 17 Q20 18 16 30Z" fill="#1a1a2e"/>
+          <!-- Eyes (big chibi) -->
+          <ellipse cx="25" cy="35" rx="5" ry="5.5" fill="#22c55e" opacity="0.9"/>
+          <ellipse cx="39" cy="35" rx="5" ry="5.5" fill="#22c55e" opacity="0.9"/>
+          <ellipse cx="25" cy="35" rx="3" ry="3.5" fill="#0a1a0a"/>
+          <ellipse cx="39" cy="35" rx="3" ry="3.5" fill="#0a1a0a"/>
+          <circle cx="26.5" cy="33.5" r="1" fill="white" opacity="0.9"/>
+          <circle cx="40.5" cy="33.5" r="1" fill="white" opacity="0.9"/>
+          <!-- Blush -->
+          <ellipse cx="19" cy="38" rx="3.5" ry="2" fill="#ff9eb5" opacity="0.35"/>
+          <ellipse cx="45" cy="38" rx="3.5" ry="2" fill="#ff9eb5" opacity="0.35"/>
+          <!-- Mouth smile -->
+          <path d="M28 41 Q32 44.5 36 41" stroke="#c47a5a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <!-- Ears -->
+          <ellipse cx="16" cy="34" rx="3" ry="3.5" fill="url(#cs)"/>
+          <ellipse cx="48" cy="34" rx="3" ry="3.5" fill="url(#cs)"/>
+          <!-- Tiny arms -->
+          <ellipse cx="12" cy="58" rx="5" ry="4" fill="#1e2a3a" transform="rotate(-20 12 58)"/>
+          <ellipse cx="52" cy="58" rx="5" ry="4" fill="#1e2a3a" transform="rotate(20 52 58)"/>
+          <!-- Laptop in arms -->
+          <rect x="20" y="68" width="24" height="14" rx="2" fill="#0d1117" stroke="#22c55e" stroke-width="1"/>
+          <rect x="21" y="69" width="22" height="9" fill="#0a1a10"/>
+          <text x="32" y="75" text-anchor="middle" font-family="monospace" font-size="5" fill="#22c55e">_</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <p class="desc-text"
+       data-en="Welcome to my personal archive. I specialize in backend development, building bots, and reselling digital goods. Explore my projects or reach out via the links provided."
+       data-ru="Добро пожаловать в мой личный архив. Я специализируюсь на backend-разработке, создании ботов и перепродаже цифровых товаров. Изучите мои проекты или свяжитесь со мной по указанным ссылкам.">
+      Добро пожаловать в мой личный архив. Я специализируюсь на backend-разработке, создании ботов и перепродаже цифровых товаров. Изучите мои проекты или свяжитесь со мной по указанным ссылкам.
+    </p>
+
+    <!-- Terminal Card -->
+    <div class="glass terminal-card">
+      <div class="terminal-header">
+        <div class="terminal-dots">
+          <span class="dot-red"></span>
+          <span class="dot-yellow"></span>
+          <span class="dot-green"></span>
+        </div>
+        <span class="terminal-title">daily.exe — bash</span>
+      </div>
+      <div class="terminal-prompt-line">
+        <span class="dir">~/inlate</span>
+        <span class="dollar"> $ </span>
+        <span class="cmd">daily.exe</span>
+      </div>
+      <div class="task-grid">
+        <div class="task-item">
+          <span class="task-icon done">✓</span>
+          <span class="task-label" data-en="wake up" data-ru="проснуться">проснуться</span>
+        </div>
+        <div class="task-item">
+          <span class="task-icon done">✓</span>
+          <span class="task-label" data-en="school" data-ru="школа">школа</span>
+        </div>
+        <div class="task-item">
+          <span class="task-icon tilde">~</span>
+          <span class="task-label" data-en="cvt" data-ru="cvt">cvt</span>
+        </div>
+        <div class="task-item">
+          <span class="task-icon done">✓</span>
+          <span class="task-label" data-en="code" data-ru="кодить">кодить</span>
+        </div>
+        <div class="task-item">
+          <span class="task-icon done">✓</span>
+          <span class="task-label" data-en="sleep" data-ru="спать">спать</span>
+        </div>
+        <div class="task-item">
+          <span class="task-icon loop">↺</span>
+          <span class="task-label" data-en="repeat" data-ru="повтор">повтор</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stack Footer -->
+    <div class="stack-section">
+      <div class="stack-label" data-en="STACK" data-ru="СТЕК">СТЕК</div>
+      <div class="stack-items">
+        <div class="stack-item">
+          <div class="stack-icon">
+            <!-- Gemini icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C12 2 4 8 4 14a8 8 0 0016 0C20 8 12 2 12 2Z" fill="#4285f4" opacity="0.8"/>
+              <path d="M12 2C12 2 20 8 20 14a8 8 0 01-16 0C4 8 12 2 12 2Z" fill="#0f9d58" opacity="0.5"/>
+              <circle cx="12" cy="14" r="3" fill="white" opacity="0.9"/>
+            </svg>
+          </div>
+          <span class="stack-name">Gemini</span>
+        </div>
+        <div class="stack-item">
+          <div class="stack-icon">
+            <!-- Claude icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" fill="#d97706" opacity="0.15"/>
+              <circle cx="12" cy="12" r="10" stroke="#d97706" stroke-width="1.5" opacity="0.6"/>
+              <text x="12" y="16" text-anchor="middle" font-family="serif" font-size="11" fill="#f59e0b" font-weight="bold">C</text>
+            </svg>
+          </div>
+          <span class="stack-name">Claude</span>
+        </div>
+        <div class="stack-item">
+          <div class="stack-icon">
+            <!-- Perplexity icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="4" fill="#20b2aa" opacity="0.15"/>
+              <rect x="3" y="3" width="18" height="18" rx="4" stroke="#20b2aa" stroke-width="1.5" opacity="0.6"/>
+              <path d="M8 9l4-3 4 3v6l-4 3-4-3V9Z" stroke="#2dd4bf" stroke-width="1.3" fill="none"/>
+              <circle cx="12" cy="12" r="2" fill="#2dd4bf" opacity="0.8"/>
+            </svg>
+          </div>
+          <span class="stack-name">Perplexity</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── PANEL: LINKS ── -->
+  <div class="tab-panel" id="panel-links" role="tabpanel">
+
+    <a class="link-item" href="#" target="_blank" rel="noopener">
+      <div class="link-icon link-icon-tg">✈️</div>
+      <div class="link-info">
+        <div class="link-name">Telegram</div>
+        <div class="link-sub">@inlate</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <a class="link-item" href="#" target="_blank" rel="noopener">
+      <div class="link-icon link-icon-gh">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#e2e8f0">
+          <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.1-1.46-1.1-1.46-.9-.62.07-.6.07-.6 1 .07 1.52 1.02 1.52 1.02.89 1.52 2.33 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.02-2.68-.1-.25-.44-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.7.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.54 1.37.2 2.39.1 2.64.63.7 1.02 1.59 1.02 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85 0 1.34-.01 2.41-.01 2.74 0 .27.18.58.69.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10Z"/>
+        </svg>
+      </div>
+      <div class="link-info">
+        <div class="link-name">GitHub</div>
+        <div class="link-sub">inlate</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <a class="link-item" href="#" target="_blank" rel="noopener">
+      <div class="link-icon link-icon-vk">🇻🇰</div>
+      <div class="link-info">
+        <div class="link-name">VKontakte</div>
+        <div class="link-sub">vk.com/inlate</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <a class="link-item" href="#" target="_blank" rel="noopener">
+      <div class="link-icon link-icon-dc">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#7289da">
+          <path d="M20.3 4.4A19.5 19.5 0 0015.5 3c-.2.4-.5.9-.6 1.3a18 18 0 00-5.7 0C9 3.9 8.7 3.4 8.5 3A19.4 19.4 0 003.7 4.4C.5 9.3-.3 14 .1 18.6A19.7 19.7 0 006 21.4c.5-.7.9-1.4 1.3-2.2a12.7 12.7 0 01-2-.9l.5-.4a14 14 0 0012.3 0c.2.1.3.3.5.4-.6.4-1.3.6-2 .9.4.8.8 1.5 1.3 2.2a19.6 19.6 0 005.9-2.8c.5-5.3-.9-9.9-3.5-14.2zM8 15.5c-1.2 0-2.2-1.1-2.2-2.5S6.8 10.5 8 10.5s2.2 1.1 2.2 2.5S9.2 15.5 8 15.5zm8 0c-1.2 0-2.2-1.1-2.2-2.5s1-2.5 2.2-2.5 2.2 1.1 2.2 2.5-1 2.5-2.2 2.5z"/>
+        </svg>
+      </div>
+      <div class="link-info">
+        <div class="link-name">Discord</div>
+        <div class="link-sub">inlate#0000</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+  </div>
+
+  <!-- ── PANEL: PROJECTS ── -->
+  <div class="tab-panel" id="panel-projects" role="tabpanel">
+
+    <div class="glass project-card">
+      <div class="project-header">
+        <span class="project-name">nexus-bot</span>
+        <span class="project-tag tag-bot">BOT</span>
+      </div>
+      <p class="project-desc" data-en="Multi-functional Telegram bot for automation and shop management. Payment integration, admin panel." data-ru="Многофункциональный Telegram-бот для автоматизации и управления магазином. Интеграция оплаты, панель администратора.">
+        Многофункциональный Telegram-бот для автоматизации и управления магазином. Интеграция оплаты, панель администратора.
+      </p>
+      <div class="project-meta">
+        <span class="project-stat"><span class="stat-dot" style="background:#a855f7"></span>Python</span>
+        <span class="project-stat"><span class="stat-dot" style="background:#22c55e"></span>Active</span>
+      </div>
+    </div>
+
+    <div class="glass project-card">
+      <div class="project-header">
+        <span class="project-name">keyforge-api</span>
+        <span class="project-tag tag-api">API</span>
+      </div>
+      <p class="project-desc" data-en="REST API for license key generation and validation. Used in digital product stores." data-ru="REST API для генерации и валидации лицензионных ключей. Используется в магазинах цифровых товаров.">
+        REST API для генерации и валидации лицензионных ключей. Используется в магазинах цифровых товаров.
+      </p>
+      <div class="project-meta">
+        <span class="project-stat"><span class="stat-dot" style="background:#38bdf8"></span>Node.js</span>
+        <span class="project-stat"><span class="stat-dot" style="background:#22c55e"></span>Active</span>
+      </div>
+    </div>
+
+    <div class="glass project-card">
+      <div class="project-header">
+        <span class="project-name">shopcore</span>
+        <span class="project-tag tag-shop">SHOP</span>
+      </div>
+      <p class="project-desc" data-en="Automated digital goods storefront with instant delivery and analytics dashboard." data-ru="Автоматизированный магазин цифровых товаров с мгновенной доставкой и аналитической панелью.">
+        Автоматизированный магазин цифровых товаров с мгновенной доставкой и аналитической панелью.
+      </p>
+      <div class="project-meta">
+        <span class="project-stat"><span class="stat-dot" style="background:#f59e0b"></span>TypeScript</span>
+        <span class="project-stat"><span class="stat-dot" style="background:#f59e0b"></span>WIP</span>
+      </div>
+    </div>
+
+    <div class="glass project-card">
+      <div class="project-header">
+        <span class="project-name">proxy-toolkit</span>
+        <span class="project-tag tag-tool">TOOL</span>
+      </div>
+      <p class="project-desc" data-en="CLI toolkit for proxy management, rotation, and health checking. Supports SOCKS5 & HTTP." data-ru="CLI-инструментарий для управления прокси, ротации и проверки работоспособности. Поддерживает SOCKS5 и HTTP.">
+        CLI-инструментарий для управления прокси, ротации и проверки работоспособности. Поддерживает SOCKS5 и HTTP.
+      </p>
+      <div class="project-meta">
+        <span class="project-stat"><span class="stat-dot" style="background:#a855f7"></span>Python</span>
+        <span class="project-stat"><span class="stat-dot" style="background:#64748b"></span>Archived</span>
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- /page -->
+
+<script>
+  /* ── Tab Switching ── */
+  const tabBtns   = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+
+      tabBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      tabPanels.forEach(p => p.classList.remove('active'));
+
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      document.getElementById('panel-' + target).classList.add('active');
+    });
+  });
+
+  /* ── Language Toggle ── */
+  let currentLang = 'ru';
+
+  function setLang(lang) {
+    currentLang = lang;
+
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+
+    document.querySelectorAll('[data-en][data-ru]').forEach(el => {
+      el.textContent = el.dataset[lang];
+    });
+
+    document.documentElement.lang = lang === 'en' ? 'en' : 'ru';
+  }
+</script>
+
+</body>
+</html>
